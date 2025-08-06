@@ -1,0 +1,301 @@
+1. Create a layout with three boxes side by side using Flexbox. The first box
+should have twice the width of the other two. Provide the HTML and CSS code
+snippets.
+
+-> <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flexbox Layout</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      background-color: gainsboro;
+      padding: 10px;
+      gap: 10px; 
+    }
+
+    .box1 {
+      flex: 2; 
+      background-color: rebeccapurple;
+    }
+
+    .box2,.box3 {
+      flex: 1; 
+    }
+
+    .box2 {
+      background-color: rgb(222, 52, 168);
+    }
+
+    .box3 {
+      background-color: rgb(229, 143, 15);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="box1"></div>
+    <div class="box2"></div>
+    <div class="box3"></div>
+  </div>
+</body>
+</html>
+
+2. Using CSS Grid, create a 2x2 grid layout where the first row spans two
+columns, and the second row has two equal columns. Provide the HTML and CSS code
+snippets.
+
+-> <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2x2 Grid Layout</title>
+  <style>
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 10px;
+      width: 300px;
+      height: 300px;
+      border: 2px solid black;
+      padding: 10px;
+    }
+
+    .item {
+      background-color: lightblue;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #000;
+    }
+
+    .a1 {
+      grid-column: 1 / 3; /* Span two columns */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="item a1">1</div>
+    <div class="item a2">2</div> 
+    <div class="item a3">3</div> 
+  </div>
+</body>
+</html>
+
+3. Write a media query that changes the background color of the body to light
+grey when the screen width is less than 600px.
+
+-> <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            height: 100vh;
+            width: 100vw;
+            background-color: royalblue;
+        }
+        @media (max-width:600px){
+            .container{
+                background-color: lightgrey;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container"></div>
+</body>
+</html>
+
+4. Create a button that changes its background color to blue and scales up
+slightly when hovered over, using CSS transitions. Provide the HTML and CSS code
+snippets.
+
+-> <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            height: 300px;
+            width: 300px;
+            margin: auto;
+            margin-top: 200px;
+            background-color: beige;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        button{
+            background-color: brown;
+            color: white;
+            padding: 15px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: all 0.5s ease;
+        }
+        .btn:hover{
+            background-color: blue;
+            cursor: pointer;
+            transform: scale(1.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="btn">Hover me</button>
+    </div>
+</body>
+</html>
+
+5. Use the ::before pseudo-element to add a decorative icon before each list
+item in an unordered list with the class name ‘decorated-list’. Provide the HTML and
+CSS code snippets.
+
+-><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .decorated-list{
+            list-style: none;
+        }
+        .decorated-list li::before{
+            content: "";
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background-image: url('data:image/png;base64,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');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body>
+    <ul class="decorated-list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+</body>
+</html>
+
+6. Create a simple animation that moves a square box from left to right
+infinitely. Provide the HTML and CSS code snippets.
+
+-> <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .box{
+            height: 200px;
+            width: 200px;
+            position: absolute;
+            background-color: cadetblue;
+            animation: rise 5s linear infinite;
+        }
+        @keyframes rise{
+            0%{
+                left:-100px;
+            }
+            50%{
+                left:50%;
+            }
+            100%{
+                left:100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+    </div>
+</body>
+</html>
+
+7. Explain the difference between position: absolute; and position: fixed;
+in CSS.
+
+-> Absolute: In absolute, element is removed from the normal flow. It is positioned relative to the nearest positioned ancestor. If there is no positioned ancestor ,it uses the html element.
+Fixed: It is similar to the absolute, but positioned relative to its viewport.It stays in the same place even after scrolling.
+
+8. Create a layered layout where a semi-transparent overlay covers an image
+using z-index. Provide the HTML and CSS code snippets.
+
+-> <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body,p,h1{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body{
+        background: url("https://ts4.mm.bing.net/th?id=OIP.dhN-sVbjjBKInXeHVDd_5wHaEK&pid=15.1");
+        background-size: cover;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .container{
+        background:rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        text-align: center;
+        color: white;
+        border: 1px solid rgba(255,255,255,0.3);
+        z-index: 1;
+    }
+    .card h1{
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+    .card p{
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Glassmorphism</h1>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Possimus, doloremque similique reprehenderit ut vitae iure autem perspiciatis harum corporis, neque repellat commodi, quidem facilis ad dicta cum optio! Voluptatibus, laboriosam.
+            Asperiores recusandae cumque ex quisquam delectus, blanditiis consequuntur aperiam esse ipsa unde minima exercitationem molestiae natus vel vitae sed et veritatis dolor! Facilis similique hic maxime in voluptate, dolores impedit.</p>
+        </div>
+    </div>
+</body>
+</html>
